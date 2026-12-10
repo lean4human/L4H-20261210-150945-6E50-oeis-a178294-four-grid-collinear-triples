@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150945-6E50-oeis-a178294-four-grid-collinear-triples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a(n)$ count the three-element subsets of $\\{0,1,2,3\\}^n\\subseteq\\mathbb{R}^n$ whose points lie on a common affine line. Prove that for every such $n$,\n$$\na(n)=\\frac{8^n-3\\cdot 4^n}{2}+6^n.\n$$",
+          "title": "Mathar’s conjecture on collinear triples in grids with four points per axis",
+          "value": "The closed form determines the number of collinear triples in every dimension from three powers, without enumerating triples in the grid."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，设 $a(n)$ 为 $\\{0,1,2,3\\}^n\\subseteq\\mathbb{R}^n$ 中三点同在一条仿射直线上的三元素子集数。证明对所有这样的 $n$，\n$$\na(n)=\\frac{8^n-3\\cdot 4^n}{2}+6^n.\n$$",
+          "title": "Mathar 关于每轴四点的网格中共线三点组计数的猜想",
+          "value": "该闭式用三个幂即可算出任意维度的共线三点组数，省去网格中逐组枚举。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A178294, FORMULA, “Conjecture: a(n) = 8^n/2-3*4^n/2+6^n.” The line is credited to R. J. Mathar and dated 24 May 2010.",
+        "path": "README.md",
+        "prior_credit": "OEIS credits R. H. Hardin for the sequence and R. J. Mathar for the conjectured closed form. The fixed TrureTuring theorem proves the complete count for every natural dimension.\n\nOEIS 条目署名 R. H. Hardin，猜想闭式署名 R. J. Mathar。TrureTuring 的固定定理证明了所有自然数维度下的完整计数。",
+        "revision": "4874f8f8dac6fa42372122caf4ce1a6ec304d0ab",
+        "sha256": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1"
+      },
+      "state": "preparing",
+      "target_digest": "e504d3f42942e4bf9f844f2bf55cca63fb82c4223b020e1aa8674cb83781aaf2"
+    }
+  }
 }
