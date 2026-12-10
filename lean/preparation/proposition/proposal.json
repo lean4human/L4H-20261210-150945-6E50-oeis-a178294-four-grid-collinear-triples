@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$",
+      "id": "dimension",
+      "lean_fragment": "∀ d : ℕ, 2 * OEISA178294.matharCount d = 8 ^ d + 2 * 6 ^ d - 3 * 4 ^ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\{0,1,2,3\\}^n\\subseteq\\mathbb{R}^n$",
+      "id": "grid",
+      "lean_fragment": "abbrev OEISA178294.GridPoint (d : Nat) := Fin d -> Fin 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each triple consists of three distinct points",
+      "id": "distinct-points",
+      "lean_fragment": "s.card = 3 ∧\n    ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, OEISA178294.Collinear x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose points lie on a common affine line",
+      "id": "affine-collinearity",
+      "lean_fragment": "  forall i j,\n    (((y i : Nat) : Int) - ((x i : Nat) : Int)) *\n        (((z j : Nat) : Int) - ((x j : Nat) : Int)) =\n      (((y j : Nat) : Int) - ((x j : Nat) : Int)) *\n        (((z i : Nat) : Int) - ((x i : Nat) : Int))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each triple consists of three distinct points, and each subset is counted once.",
+      "id": "unordered-count",
+      "lean_fragment": "exact (((Finset.univ : Finset (OEISA178294.GridPoint d)).powersetCard 3).filter OEISA178294.IsCollinearTriple).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\frac{8^n-3\\cdot 4^n}{2}+6^n.",
+      "id": "closed-form",
+      "lean_fragment": "∀ d : ℕ, 2 * OEISA178294.matharCount d = 8 ^ d + 2 * 6 ^ d - 3 * 4 ^ d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4874f8f8dac6fa42372122caf4ce1a6ec304d0ab",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition formalizes the complete dimension-wise equality. It counts three-element subsets using integral minor equations and states the equality after clearing the factor of two.",
+      "credit": "R. H. Hardin is credited for OEIS A178294. The entry credits R. J. Mathar with suggesting the sequence and stating its conjectured closed form on 24 May 2010. TrureTuring contributors supplied the later formal proof at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "OEIS A178294 counts collinear triples in grids with four points on each coordinate axis. Mathar’s closed form would give the count for every dimension directly from three exponential terms.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ count the three-element subsets of $\\{0,1,2,3\\}^n\\subseteq\\mathbb{R}^n$ whose points lie on a common affine line. Prove that for every such $n$,\n$$\na(n)=\\frac{8^n-3\\cdot 4^n}{2}+6^n.\n$$",
+      "title": "Mathar’s conjecture on collinear triples in grids with four points per axis"
+    },
+    "zh": {
+      "contribution": "登记命题覆盖所有非负整数维数，用整系数二阶子式刻画共线，按三元素子集计数，并将原公式乘以二写成无分母的等式。",
+      "credit": "OEIS A178294 的条目署名 R. H. Hardin。条目记载 R. J. Mathar 在 Sequence Fans 邮件列表提出该数列，并于 2010 年 5 月 24 日给出猜想闭式。TrureTuring 团队后来在固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 给出形式化证明。",
+      "motivation": "OEIS A178294 计数每轴四点的网格中的共线三点组。Mathar 给出的闭式只用三个指数项就能算出任意维数的计数。",
+      "statement": "对每个非负整数 $n$，设 $a(n)$ 为 $\\{0,1,2,3\\}^n\\subseteq\\mathbb{R}^n$ 中三点同在一条仿射直线上的三元素子集数。证明对所有这样的 $n$，\n$$\na(n)=\\frac{8^n-3\\cdot 4^n}{2}+6^n.\n$$",
+      "title": "Mathar 关于每轴四点的网格中共线三点组计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150945-6E50-oeis-a178294-four-grid-collinear-triples",
+  "review_scope": {
+    "boundary_cases": "Dimension zero has one empty tuple and zero triples. The doubled right-hand side is 1 + 2 − 3 = 0. In dimension one all four three-element subsets of the four points are collinear, matching the second sequence term.",
+    "correspondence": {
+      "conclusion": "For each natural dimension, twice the count equals 8^d + 2·6^d − 3·4^d. The upper sum dominates the subtrahend in every dimension, so natural subtraction agrees with ordinary subtraction and division by two recovers the source formula.",
+      "correspondence": "The coordinate identification is bijective. For three distinct points, rank at most one for the displacement vectors is equivalent to lying on a common affine line. Integer and real minors agree under the coordinate embedding. Clearing the factor of two then gives exactly the registered equality.",
+      "definitions": "Fin d → Fin 4 identifies each grid point with its coordinate tuple from zero to three. All two-by-two minors of two displacement vectors vanish exactly for collinear triples. The filtered powerset cardinality counts each three-element subset once.",
+      "hypotheses": "The dimension is any natural number. Each eligible subset contains three distinct grid points on a common affine line, with all three conditions encoded by the grid type, subset cardinality, and minor predicate.",
+      "reviewer": "site-review-KplVEp27aUvfqZI8_M3MPZ6ft4GbL036gdfmiYjpFSQ",
+      "scope": "The fixed target is the single closed-form conjecture in OEIS A178294. The recurrence and ordinary generating function on the same FORMULA line follow from the closed form. The attachment at LINKS is outside the verified text of the conjecture.",
+      "source_statement": "OEIS A178294 names the count of collinear point triples in a four-point-per-axis grid, sets the initial index to zero, and records Mathar’s conjectured closed form in the FORMULA section on 24 May 2010."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for finite powersets, cardinality, integer arithmetic, and natural arithmetic. The later citation proof calls the fixed TrureTuring theorem after unfolding the matching counting definitions.",
+    "domains": "The quantifier ranges over ℕ, the points are functions Fin d → Fin 4, the minors are computed in ℤ, and the cardinalities and doubled identity are in ℕ. The geometric reading uses the natural embedding into ℝ^d.",
+    "nonvacuity": "Dimension one has four admissible triples, including the subset with coordinates 0, 1, and 2. In dimension two the three corners (0,0), (1,0), (0,1) have a nonzero minor and are excluded.",
+    "preparer": "site-publication-4874f8f8dac6fa42372122caf4ce1a6ec304d0ab",
+    "reviewer": "site-review-KplVEp27aUvfqZI8_M3MPZ6ft4GbL036gdfmiYjpFSQ",
+    "source_sha256": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1",
+    "target_digest": "e504d3f42942e4bf9f844f2bf55cca63fb82c4223b020e1aa8674cb83781aaf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A178294, FORMULA, “Conjecture: a(n) = 8^n/2-3*4^n/2+6^n.” The line is credited to R. J. Mathar and dated 24 May 2010.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits R. H. Hardin for the sequence and R. J. Mathar for the conjectured closed form. The fixed TrureTuring theorem proves the complete count for every natural dimension.\n\nOEIS 条目署名 R. H. Hardin，猜想闭式署名 R. J. Mathar。TrureTuring 的固定定理证明了所有自然数维度下的完整计数。",
+    "revision": "4874f8f8dac6fa42372122caf4ce1a6ec304d0ab",
+    "sha256": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1"
+  },
+  "source_digest": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1",
+  "sources": {
+    "README.md": {
+      "sha256": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Counting definitions follow FourGridCollinearTriples.lean, 5c944556f920f3b2806b458e82866ad0544e7b5b, lines 16–32. -/\n\n/-- A point of the `d`-dimensional grid with four points on every axis. -/\nabbrev OEISA178294.GridPoint (d : Nat) := Fin d -> Fin 4\n/-- Collinearity expressed by the vanishing of all integral two-by-two minors. -/\ndef OEISA178294.Collinear {d : Nat} (x y z : OEISA178294.GridPoint d) : Prop :=\n  forall i j,\n    (((y i : Nat) : Int) - ((x i : Nat) : Int)) *\n        (((z j : Nat) : Int) - ((x j : Nat) : Int)) =\n      (((y j : Nat) : Int) - ((x j : Nat) : Int)) *\n        (((z i : Nat) : Int) - ((x i : Nat) : Int))\n/-- An unordered three-point subset whose points satisfy the minor equations. -/\ndef OEISA178294.IsCollinearTriple {d : Nat} (s : Finset (OEISA178294.GridPoint d)) : Prop :=\n  s.card = 3 ∧\n    ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, OEISA178294.Collinear x y z\n/-- The number of unordered collinear triples in the four-point grid. -/\nnoncomputable def OEISA178294.matharCount (d : Nat) : Nat := by\n  classical\n  exact (((Finset.univ : Finset (OEISA178294.GridPoint d)).powersetCard 3).filter OEISA178294.IsCollinearTriple).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 * OEISA178294.matharCount d = 8 ^ d + 2 * 6 ^ d - 3 * 4 ^ d\n",
+    "state": "preparing",
+    "target_digest": "e504d3f42942e4bf9f844f2bf55cca63fb82c4223b020e1aa8674cb83781aaf2"
+  },
+  "target_id": "proposition"
+}
