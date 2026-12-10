@@ -24,6 +24,30 @@
           "value": "该闭式用三个幂即可算出任意维度的共线三点组数，省去网格中逐组枚举。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has one empty tuple and zero triples. The doubled right-hand side is 1 + 2 − 3 = 0. In dimension one all four three-element subsets of the four points are collinear, matching the second sequence term.",
+        "correspondence": {
+          "conclusion": "For each natural dimension, twice the count equals 8^d + 2·6^d − 3·4^d. The upper sum dominates the subtrahend in every dimension, so natural subtraction agrees with ordinary subtraction and division by two recovers the source formula.",
+          "correspondence": "The coordinate identification is bijective. For three distinct points, rank at most one for the displacement vectors is equivalent to lying on a common affine line. Integer and real minors agree under the coordinate embedding. Clearing the factor of two then gives exactly the registered equality.",
+          "definitions": "Fin d → Fin 4 identifies each grid point with its coordinate tuple from zero to three. All two-by-two minors of two displacement vectors vanish exactly for collinear triples. The filtered powerset cardinality counts each three-element subset once.",
+          "hypotheses": "The dimension is any natural number. Each eligible subset contains three distinct grid points on a common affine line, with all three conditions encoded by the grid type, subset cardinality, and minor predicate.",
+          "reviewer": "site-review-KplVEp27aUvfqZI8_M3MPZ6ft4GbL036gdfmiYjpFSQ",
+          "scope": "The fixed target is the single closed-form conjecture in OEIS A178294. The recurrence and ordinary generating function on the same FORMULA line follow from the closed form. The attachment at LINKS is outside the verified text of the conjecture.",
+          "source_statement": "OEIS A178294 names the count of collinear point triples in a four-point-per-axis grid, sets the initial index to zero, and records Mathar’s conjectured closed form in the FORMULA section on 24 May 2010."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for finite powersets, cardinality, integer arithmetic, and natural arithmetic. The later citation proof calls the fixed TrureTuring theorem after unfolding the matching counting definitions.",
+        "domains": "The quantifier ranges over ℕ, the points are functions Fin d → Fin 4, the minors are computed in ℤ, and the cardinalities and doubled identity are in ℕ. The geometric reading uses the natural embedding into ℝ^d.",
+        "evidence": {
+          "audit_sha256": "723610fe3aec92b591ef22db141bf0ce94d8b42973da78a81c9c4d5aeedbce76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff76cf53144857cce3368137338fdb23ff0e001581818fbc96d40af6a0f0ce8e"
+        },
+        "nonvacuity": "Dimension one has four admissible triples, including the subset with coordinates 0, 1, and 2. In dimension two the three corners (0,0), (1,0), (0,1) have a nonzero minor and are excluded.",
+        "preparer": "site-publication-4874f8f8dac6fa42372122caf4ce1a6ec304d0ab",
+        "reviewer": "site-review-KplVEp27aUvfqZI8_M3MPZ6ft4GbL036gdfmiYjpFSQ",
+        "source_sha256": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1",
+        "target_digest": "e504d3f42942e4bf9f844f2bf55cca63fb82c4223b020e1aa8674cb83781aaf2"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "4874f8f8dac6fa42372122caf4ce1a6ec304d0ab",
         "sha256": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e504d3f42942e4bf9f844f2bf55cca63fb82c4223b020e1aa8674cb83781aaf2"
     }
   }
