@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET 0,2 gives index zero as the starting dimension. The empty coordinate tuple produces a singleton grid and count zero.",
+      "clause": "dimension",
+      "conclusion": "A single equality is required at each dimension in that domain, exactly as expressed by the universal binder.",
+      "definitions": "The start index is the dimension because the sequence name calls the grid n-dimensional and the data begin at the OFFSET index.",
+      "dependencies": "The start index is anchored by OEIS OFFSET and the universal domain is fixed by Lean’s natural-number type.",
+      "hypotheses": "The only domain condition on the dimension is membership in ℕ, which includes zero and all positive integers.",
+      "nonvacuity": "The quantifier includes dimension one, whose four eligible triples yield a nonzero sequence value.",
+      "quantifiers": "The phrase “each nonnegative integer” matches the universal natural-number binder ∀ d : ℕ. The names n and d index the same dimension.",
+      "scope_and_credit": "This is the dimension range for the closed-form conjecture recorded by Mathar, with the sequence indexed as in Hardin’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no coordinates and therefore admits one function to Fin 4. For d = 1 the point type has exactly four elements.",
+      "clause": "grid",
+      "conclusion": "The grid identification preserves points and finite subsets bijectively, so the eligible subsets use the same ambient grid.",
+      "definitions": "Viewing a function Fin d → Fin 4 as its coordinate tuple identifies the Lean grid with the Cartesian power of {0,1,2,3} inside real d-space.",
+      "dependencies": "Fin supplies the bounded coordinate values. The integer and real embeddings of the values preserve their differences and products.",
+      "hypotheses": "Each point has exactly d coordinates in the four-element coordinate set. This is enforced by the point type itself.",
+      "nonvacuity": "At d = 1 the four distinct coordinate values give points and provide enough elements to form three-point subsets.",
+      "quantifiers": "For each dimension d, Fin d supplies every coordinate axis and Fin 4 supplies every allowed coordinate on that axis.",
+      "scope_and_credit": "The per-axis size comes from the A178294 sequence name. Mathar’s conjecture keeps that size fixed and varies the dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero there is only one grid point, so the cardinality test cannot hold. Dimension one has four candidate subsets.",
+      "clause": "distinct-points",
+      "conclusion": "Each contribution to the count represents one choice of three distinct points from the grid.",
+      "definitions": "A Finset has unique members, and cardinality three ensures that the candidate consists of exactly three distinct points.",
+      "dependencies": "The fact that Finset.card counts unique elements makes the cardinality test the exact implementation of the distinct-point assumption.",
+      "hypotheses": "Cardinality three is the distinctness and size condition on every eligible set, alongside the common-line condition.",
+      "nonvacuity": "The dimension-one subset with coordinate values 0, 1, and 2 has cardinality three and satisfies the line condition.",
+      "quantifiers": "For every dimension the condition is imposed on each candidate subset of the finite grid.",
+      "scope_and_credit": "The sequence name says point triples. The entry’s dimension-one value four confirms the three-distinct-point subset interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one every minor vanishes and all three-element subsets lie on the real line. The dimension-zero case has no three-element subsets.",
+      "clause": "affine-collinearity",
+      "conclusion": "The minors characterize a common affine line for distinct points. Checking all orderings and repeated member selections expresses the same condition, since repeats always give zero minors.",
+      "definitions": "The integral equation sets the two-by-two determinant of coordinate rows of y−x and z−x to zero. All such determinants vanish exactly when the real displacement vectors have rank at most one.",
+      "dependencies": "Integer coordinates embed injectively in the reals, preserving the minor equations. The equivalence with affine collinearity follows from the rank of the two displacement vectors.",
+      "hypotheses": "For a three-element subset there are distinct x and y, so y−x is nonzero and a vanishing-minor condition forces z−x to be proportional to it.",
+      "nonvacuity": "The dimension-two points (0,0), (1,0), (2,0) satisfy the minors, while (0,0), (1,0), (0,1) have a first-two-coordinate minor of one.",
+      "quantifiers": "Lean requires every coordinate pair i,j and checks the resulting predicate for every member selection x,y,z from the candidate subset.",
+      "scope_and_credit": "The OEIS sequence name specifies collinearity. The minor predicate is the formal representation used by the fixed TrureTuring development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The powerset of cardinality three is empty in dimension zero. In dimension one the filter keeps all four three-element subsets of the four points.",
+      "clause": "unordered-count",
+      "conclusion": "The filtered family has cardinality a(d) under the source’s unordered point-triple interpretation.",
+      "definitions": "The count is the cardinality of the powersetCard 3 family after filtering by IsCollinearTriple, so each eligible subset contributes exactly once.",
+      "dependencies": "Finset.univ enumerates all points, powersetCard supplies distinct subsets exactly once, and filter retains precisely the eligible subsets.",
+      "hypotheses": "The enumeration fixes size three and the filter requires every member triple to satisfy the minor predicate.",
+      "nonvacuity": "In dimension one different three-element subsets contribute four distinct counts in total, matching the published data.",
+      "quantifiers": "For each d, the universal finite set ranges over all grid points and the cardinality-three powerset ranges over all candidate subsets.",
+      "scope_and_credit": "The definition implements the counting object of OEIS A178294. The matching Lean count definition belongs to the fixed TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 0 the typeset expression gives (1−3)/2 + 1 = 0 and the Lean right side gives 1 + 2 − 3 = 0. At d = 1 both formulations give a count of four.",
+      "clause": "closed-form",
+      "conclusion": "In ordinary arithmetic the doubled equality and the source formula are equivalent by multiplication or division by two. The doubled equality gives the cleared numerator as twice the count.",
+      "definitions": "The symbol a(n) denotes the cardinality defined by the preceding counting clauses. Clearing the source denominator gives a doubled natural-number equality.",
+      "dependencies": "The comparison uses the natural-number bound on the subtrahend and cancellation of the factor of two in ordinary arithmetic. The pinned theorem states the very same doubled equality.",
+      "hypotheses": "For every d in ℕ, 4^d is at most both 8^d and 6^d. Thus 3·4^d is at most 8^d + 2·6^d, making the natural-number subtraction exact.",
+      "nonvacuity": "The identity determines actual counts at every dimension. The first three terms 0, 4, and 44 agree with the sequence data.",
+      "quantifiers": "The equality is asserted at every nonnegative integer dimension, with a(n) evaluated at the same n as all three exponents.",
+      "scope_and_credit": "OEIS credits the formula to R. J. Mathar on 24 May 2010 and credits the sequence to R. H. Hardin. The later theorem supplies the proof direction for the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff76cf53144857cce3368137338fdb23ff0e001581818fbc96d40af6a0f0ce8e",
+  "repository": "lean4human/L4H-20261210-150945-6E50-oeis-a178294-four-grid-collinear-triples",
+  "reviewer_operation": "site-review-KplVEp27aUvfqZI8_M3MPZ6ft4GbL036gdfmiYjpFSQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions specify all natural dimensions starting at zero, the four coordinate values per axis, three distinct points, the common affine line, one count per subset, and the closed form. Each item has a corresponding exact frozen README excerpt and Lean fragment. The OEIS sequence name, OFFSET, data, and FORMULA supply the source anchors. AUTHOR and the signed FORMULA line distinguish Hardin’s sequence credit from Mathar’s conjecture. The accompanying recurrence and generating function follow from the same identity.",
+  "source_digest": "db8bb0a2ae8522b7708207324f291af1a384a0fc6eb382323f126ad0b4529da1",
+  "target_id": "proposition"
+}
